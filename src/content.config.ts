@@ -49,6 +49,27 @@ const posts = defineCollection({
           }),
         )
         .default([]),
+      // Galerie photo saisie dans Keystatic : photos une par une et/ou dossier de public/galeries/.
+      galerie: z
+        .object({
+          photos: z
+            .array(
+              z.object({
+                image: z.string().nullish(),
+                description: z.string().nullish(),
+                legende: z.string().nullish(),
+              }),
+            )
+            .default([]),
+          dossier: z.string().nullish(),
+          disposition: z.string().nullish(),
+          colonnes: z.string().nullish(),
+          ratio: z.string().nullish(),
+          ecart: z.string().nullish(),
+          legendes: z.boolean().nullish(),
+          zoom: z.boolean().nullish(),
+        })
+        .optional(),
     }),
 });
 

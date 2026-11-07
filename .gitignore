@@ -54,3 +54,6 @@ public/favicon-96.png
 public/apple-touch-icon.png
 
 .vercel
+
+# Miniatures des galeries photo, fabriquées au build (scripts/galerie-miniatures.mjs)
+public/vignettes-galerie/

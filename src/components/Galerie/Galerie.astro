@@ -1,0 +1,343 @@
+---
+// src/components/Galerie/Galerie.astro - une galerie photo (article ou bloc de page libre) : grille ou mosaïque, avec agrandissement au clic.
+//
+// Les photos viennent de la liste saisie dans Keystatic et/ou d'un dossier de public/galeries/. L'agrandissement
+// est une boîte <dialog> : flèches du clavier, Échap, balayage au doigt. Sans JavaScript, un clic ouvre la photo seule.
+// Les textes viennent de Keystatic (« Galerie photo : textes »), sinon de src/components/Galerie/textes.ts.
+import { preparerPhotos } from "./galerie";
+import { lireTextesGalerie } from "./lire-textes";
+
+interface Props {
+  /** Les champs de la galerie saisis dans Keystatic : photos, dossier, disposition, colonnes, ratio, ecart, legendes, zoom. */
+  donnees?: Record<string, any> | null;
+  locale: string;
+  /** Affiche le titre « Galerie photo » au-dessus (page d'un article). */
+  avecTitre?: boolean;
+  variante?: "article" | "bloc";
+}
+
+const { donnees, locale, avecTitre = false, variante = "bloc" } = Astro.props;
+const d = donnees ?? {};
+const t = lireTextesGalerie(locale);
+const photos = preparerPhotos(d.photos, d.dossier);
+
+const disposition = d.disposition === "grille" ? "grille" : "mosaique";
+const colonnes = Math.min(5, Math.max(2, Number(d.colonnes) || 3));
+const ECARTS: Record<string, string> = { petit: "0.35rem", normal: "0.75rem", grand: "1.5rem" };
+const ecart = ECARTS[d.ecart as string] ?? ECARTS.normal;
+const ratio = typeof d.ratio === "string" && /^\d+ \/ \d+$/.test(d.ratio) ? d.ratio : "4 / 3";
+const legendes = d.legendes === true;
+const zoom = d.zoom !== false;
+const style = `--c:${colonnes};--c-md:${Math.min(colonnes, 3)};--c-sm:${Math.min(colonnes, 2)};--ecart:${ecart};--ratio:${ratio}`;
+---
+
+{
+  photos.length > 0 && (
+    <div
+      class:list={["gal", `gal-${variante}`]}
+      data-disposition={disposition}
+      data-zoom={zoom ? "" : undefined}
+      style={style}
+      data-t-precedent={t.precedent}
+      data-t-suivant={t.suivant}
+      data-t-fermer={t.fermer}
+      data-t-compteur={t.compteur}
+    >
+      {avecTitre && <h2 class="gal-titre">{t.titreSection}</h2>}
+      <ul class="gal-liste">
+        {photos.map((p, i) => (
+          <li class="gal-item">
+            <figure class="gal-figure">
+              <a class="gal-cadre" href={p.grande} data-gal-i={i} data-legende={p.legende || undefined}>
+                <img
+                  src={p.mini}
+                  alt={p.alt}
+                  width={p.largeur}
+                  height={p.hauteur}
+                  loading={i < 3 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              </a>
+              {legendes && p.legende && <figcaption class="gal-legende">{p.legende}</figcaption>}
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <dialog class="gal-boite" aria-label={t.titreSection}>
+        <button type="button" class="gal-btn gal-fermer" data-gal-fermer aria-label={t.fermer}>
+          ×
+        </button>
+        <button type="button" class="gal-btn gal-prec" data-gal-prec aria-label={t.precedent}>
+          ‹
+        </button>
+        <figure class="gal-scene">
+          <img class="gal-grande" alt="" />
+          <figcaption class="gal-sous-titre" />
+        </figure>
+        <button type="button" class="gal-btn gal-suiv" data-gal-suiv aria-label={t.suivant}>
+          ›
+        </button>
+        <p class="gal-compteur" aria-live="polite" />
+      </dialog>
+    </div>
+  )
+}
+
+<style>
+  .gal-article {
+    max-width: 64rem;
+    margin: 3rem auto;
+    padding-inline: 1.25rem;
+  }
+  .gal-titre {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-foreground);
+  }
+  .gal {
+    --n: var(--c);
+  }
+  @media (max-width: 60rem) {
+    .gal {
+      --n: var(--c-md);
+    }
+  }
+  @media (max-width: 36rem) {
+    .gal {
+      --n: var(--c-sm);
+    }
+  }
+  .gal-liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gal[data-disposition="grille"] .gal-liste {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: var(--ecart);
+  }
+  .gal[data-disposition="mosaique"] .gal-liste {
+    column-count: var(--n);
+    column-gap: var(--ecart);
+  }
+  .gal[data-disposition="mosaique"] .gal-item {
+    break-inside: avoid;
+    margin-bottom: var(--ecart);
+  }
+  .gal-figure {
+    margin: 0;
+  }
+  .gal-cadre {
+    display: block;
+    overflow: hidden;
+    border-radius: calc(var(--bl-rayon, 1.25rem) * 0.5);
+    background: var(--color-surface, rgb(128 128 128 / 0.15));
+    cursor: zoom-in;
+  }
+  .gal[data-disposition="grille"] .gal-cadre {
+    aspect-ratio: var(--ratio);
+  }
+  .gal-cadre img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .gal[data-disposition="grille"] .gal-cadre img {
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gal[data-zoom] .gal-cadre img {
+      transition: transform 0.35s ease;
+    }
+    .gal[data-zoom] .gal-cadre:hover img,
+    .gal[data-zoom] .gal-cadre:focus-visible img {
+      transform: scale(1.04);
+    }
+  }
+  .gal-legende {
+    margin-top: 0.4rem;
+    color: var(--color-muted-foreground, inherit);
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  /* L'agrandissement */
+  .gal-boite {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(8 10 14 / 0.95);
+    color: #fff;
+  }
+  .gal-boite::backdrop {
+    background: rgb(8 10 14 / 0.95);
+  }
+  .gal-boite[open] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 3rem 0.75rem 3.5rem;
+  }
+  .gal-scene {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+  }
+  .gal-grande {
+    max-width: 100%;
+    max-height: calc(100dvh - 9rem);
+    object-fit: contain;
+    border-radius: 0.4rem;
+  }
+  .gal-sous-titre {
+    max-width: 48rem;
+    min-height: 1.2em;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .gal-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+    font: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .gal-btn:hover,
+  .gal-btn:focus-visible {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .gal-fermer {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  .gal-compteur {
+    position: absolute;
+    right: 0;
+    bottom: 0.9rem;
+    left: 0;
+    margin: 0;
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+  .gal-boite[data-seule] .gal-prec,
+  .gal-boite[data-seule] .gal-suiv {
+    visibility: hidden;
+  }
+  @media (max-width: 36rem) {
+    .gal-boite[open] {
+      padding-inline: 0.25rem;
+    }
+    .gal-btn {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+</style>
+
+<script>
+  // Agrandissement des photos : un seul jeu d'écouteurs pour toute la page.
+  interface Etat {
+    galerie: HTMLElement;
+    vignettes: HTMLAnchorElement[];
+    i: number;
+  }
+  let actuel: Etat | null = null;
+
+  const modele = (texte: string, n: number, total: number) => texte.replace("{n}", String(n)).replace("{total}", String(total));
+
+  function afficher(etat: Etat, i: number) {
+    const total = etat.vignettes.length;
+    etat.i = (i + total) % total;
+    const lien = etat.vignettes[etat.i];
+    const boite = etat.galerie.querySelector<HTMLDialogElement>("dialog")!;
+    const image = boite.querySelector<HTMLImageElement>(".gal-grande")!;
+    const alt = lien.querySelector("img")?.getAttribute("alt") ?? "";
+    image.src = lien.href;
+    image.alt = alt;
+    boite.querySelector(".gal-sous-titre")!.textContent = lien.dataset.legende ?? "";
+    boite.querySelector(".gal-compteur")!.textContent = modele(etat.galerie.dataset.tCompteur ?? "{n} / {total}", etat.i + 1, total);
+    // Les deux photos voisines se chargent d'avance.
+    for (const voisin of [etat.i - 1, etat.i + 1]) new Image().src = etat.vignettes[(voisin + total) % total].href;
+  }
+
+  function ouvrir(galerie: HTMLElement, i: number) {
+    const boite = galerie.querySelector<HTMLDialogElement>("dialog");
+    if (!boite) return;
+    const vignettes = Array.from(galerie.querySelectorAll<HTMLAnchorElement>("[data-gal-i]"));
+    actuel = { galerie, vignettes, i };
+    boite.toggleAttribute("data-seule", vignettes.length < 2);
+    afficher(actuel, i);
+    if (!boite.open) boite.showModal();
+    document.documentElement.style.overflow = "hidden";
+  }
+
+  function fermer() {
+    document.documentElement.style.overflow = "";
+    actuel = null;
+  }
+
+  if (!(window as unknown as { __galeriePrete?: boolean }).__galeriePrete) {
+    (window as unknown as { __galeriePrete?: boolean }).__galeriePrete = true;
+
+    document.addEventListener("click", (e) => {
+      const cible = e.target as HTMLElement | null;
+      if (!cible) return;
+      const vignette = cible.closest<HTMLAnchorElement>("[data-gal-i]");
+      const galerie = cible.closest<HTMLElement>(".gal");
+      if (vignette && galerie) {
+        // Un clic avec Ctrl, Cmd ou Maj garde son sens habituel (nouvel onglet…).
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        ouvrir(galerie, Number(vignette.dataset.galI));
+        return;
+      }
+      if (!actuel || !galerie) return;
+      const boite = galerie.querySelector<HTMLDialogElement>("dialog");
+      if (cible.closest("[data-gal-fermer]") || cible === boite) boite?.close();
+      else if (cible.closest("[data-gal-prec]")) afficher(actuel, actuel.i - 1);
+      else if (cible.closest("[data-gal-suiv]")) afficher(actuel, actuel.i + 1);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!actuel) return;
+      if (e.key === "ArrowLeft") afficher(actuel, actuel.i - 1);
+      else if (e.key === "ArrowRight") afficher(actuel, actuel.i + 1);
+    });
+
+    // Balayage au doigt sur la photo agrandie.
+    let departX: number | null = null;
+    document.addEventListener("pointerdown", (e) => {
+      departX = actuel && (e.target as HTMLElement).closest(".gal-scene") ? e.clientX : null;
+    });
+    document.addEventListener("pointerup", (e) => {
+      if (departX === null || !actuel) return;
+      const ecart = e.clientX - departX;
+      departX = null;
+      if (Math.abs(ecart) > 50) afficher(actuel, actuel.i + (ecart < 0 ? 1 : -1));
+    });
+
+    // Échap et clic à côté ferment la boîte : on remet la page en état à la fermeture, quelle qu'en soit la cause.
+    document.addEventListener("close", fermer, true);
+  }
+</script>

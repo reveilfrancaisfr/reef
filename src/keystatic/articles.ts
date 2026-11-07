@@ -12,6 +12,7 @@
 // src/content.config.ts n'en veut pas et la laisse de cote).
 import { collection, fields } from "@keystatic/core";
 import { documentsChamp } from "./champ-documents";
+import { galerieChamp } from "./champ-galerie";
 
 type Langue = "fr" | "en";
 type Fiche = { name?: string };
@@ -83,6 +84,7 @@ const articlesDe = (langue: Langue, label: string) =>
         defaultValue: false,
       }),
       documents: documentsChamp("Documents joints (PDF, Word, Excel…)"),
+      galerie: galerieChamp("Galerie photo"),
       // Seulement dans les articles francais : la case qui declenche la copie anglaise.
       ...(langue === "fr"
         ? {

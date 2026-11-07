@@ -12,6 +12,7 @@ import {
 import { identiteSite } from './src/keystatic/identite-site';
 import { pagesArticles } from './src/keystatic/pages-articles';
 import { textesDocumentsEn, textesDocumentsFr } from './src/keystatic/champ-documents';
+import { textesGalerieEn, textesGalerieFr } from './src/keystatic/champ-galerie';
 import { pagesLibres } from './src/keystatic/pages-libres';
 import {
   aProposEn,
@@ -57,6 +58,7 @@ export default config({
       'Pages des articles': Object.keys(pagesArticles) as (keyof typeof pagesArticles)[],
       'Pages libres': ['pagesLibres'],
       'Documents joints': ['textesDocumentsFr', 'textesDocumentsEn'],
+      'Galerie photo': ['textesGalerieFr', 'textesGalerieEn'],
       Accueil: ['accueilFr', 'accueilEn', 'dispositionAccueil'],
       'Identité du site': ['identiteSite'],
       'Apparence du site': ['apparenceSite'],
@@ -103,6 +105,8 @@ export default config({
     ...pagesArticles,
     textesDocumentsFr,
     textesDocumentsEn,
+    textesGalerieFr,
+    textesGalerieEn,
     siteFr,
     siteEn,
     aProposFr,

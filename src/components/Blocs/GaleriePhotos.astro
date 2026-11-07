@@ -1,0 +1,78 @@
+---
+// Bloc "Galerie photo" : une grille ou une mosaïque de photos, avec agrandissement au clic.
+import { getLocale } from "@i18n";
+import Galerie from "../Galerie/Galerie.astro";
+import Bloc from "./Bloc.astro";
+
+interface Props {
+  donnees: Record<string, any>;
+}
+
+const { donnees: d } = Astro.props;
+const locale = getLocale(Astro);
+const titre: string = typeof d.titre === "string" ? d.titre : "";
+const accent: string = typeof d.motAccentue === "string" ? d.motAccentue : "";
+const morceaux = titre && accent && titre.includes(accent) ? titre.split(accent) : null;
+const avecEnTete = Boolean(d.surtitre || titre || d.introduction);
+---
+
+<Bloc apparence={d.apparence}>
+  {
+    avecEnTete && (
+      <header class="gp-entete">
+        {d.surtitre && <p class="gp-surtitre">{d.surtitre}</p>}
+        {titre && (
+          <h2 class="gp-titre">
+            {morceaux ? (
+              <>
+                {morceaux[0]}
+                <span class="gp-accent">{accent}</span>
+                {morceaux.slice(1).join(accent)}
+              </>
+            ) : (
+              titre
+            )}
+          </h2>
+        )}
+        {d.introduction && <p class="gp-intro">{d.introduction}</p>}
+      </header>
+    )
+  }
+  <Galerie donnees={d} locale={locale} />
+</Bloc>
+
+<style>
+  .gp-entete {
+    margin-bottom: 2rem;
+  }
+  :global(.bloc[data-align="centre"]) .gp-entete {
+    text-align: center;
+  }
+  .gp-surtitre {
+    margin: 0 0 0.5rem;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .gp-titre {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .gp-accent {
+    color: var(--color-primary);
+  }
+  .gp-intro {
+    max-width: 42rem;
+    margin: 0.9rem 0 0;
+    color: var(--color-muted-foreground, inherit);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  :global(.bloc[data-align="centre"]) .gp-intro {
+    margin-inline: auto;
+  }
+</style>
