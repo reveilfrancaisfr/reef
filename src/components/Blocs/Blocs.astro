@@ -2,6 +2,7 @@
 // src/components/Blocs/Blocs.astro - rend la liste de blocs d'une page libre : chaque type saisi dans Keystatic a son composant ici.
 // Ajouter un bloc : sa definition dans src/keystatic/pages-libres.ts, son composant dans ce dossier, et une ligne ci-dessous.
 import Appel from "./Appel.astro";
+import Calendrier from "./Calendrier.astro";
 import Carrousel from "./Carrousel.astro";
 import Cartes from "./Cartes.astro";
 import Citation from "./Citation.astro";
@@ -36,6 +37,7 @@ const COMPOSANTS: Record<string, any> = {
   documents: DocumentsBloc,
   galerie: GaleriePhotos,
   espace: Espace,
+  calendrier: Calendrier,
 };
 ---
 

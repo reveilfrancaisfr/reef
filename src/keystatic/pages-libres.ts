@@ -8,6 +8,7 @@ import { collection, fields } from "@keystatic/core";
 import { media } from "./champ-media";
 import { documentsChamp } from "./champ-documents";
 import { galerieChamps } from "./champ-galerie";
+import { calendrierChamps } from "./champ-calendrier";
 
 const ADRESSES =
   "Une page du site : /blog/ en anglais, /fr/blog/ en français. Une page libre : /p/son-adresse/. Un autre site : l'adresse complète, https://…";
@@ -530,6 +531,10 @@ export const BLOCS_LIBRES = {
   galerie: {
     label: "Galerie photo",
     schema: fields.object({ ...enTeteDeSection(), ...galerieChamps(), apparence: apparence() }),
+  },
+  calendrier: {
+    label: "Calendrier à cases",
+    schema: fields.object({ ...enTeteDeSection(), ...calendrierChamps() }),
   },
   espace: {
     label: "Espace ou séparateur",
