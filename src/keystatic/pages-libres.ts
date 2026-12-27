@@ -534,7 +534,7 @@ export const BLOCS_LIBRES = {
   },
   calendrier: {
     label: "Calendrier à cases",
-    schema: fields.object({ ...enTeteDeSection(), ...calendrierChamps() }),
+    schema: fields.object({ ...enTeteDeSection(), ...calendrierChamps(), apparence: apparence() }),
   },
   espace: {
     label: "Espace ou séparateur",

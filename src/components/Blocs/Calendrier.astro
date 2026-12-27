@@ -1,4 +1,5 @@
 ---
+import Bloc from "./Bloc.astro";
 import { urlImage, adresseSure } from "./apparence";
 
 interface Props {
@@ -10,7 +11,7 @@ const { donnees } = Astro.props;
 const cases: any[] = [...(donnees.cases ?? [])];
 ---
 
-<section class="calendrier">
+<Bloc apparence={donnees.apparence} classe="calendrier">
   {donnees.surtitre && <p class="sur">{donnees.surtitre}</p>}
   {donnees.titre && <h2>{donnees.titre}</h2>}
   {donnees.introduction && <p>{donnees.introduction}</p>}
@@ -31,7 +32,7 @@ const cases: any[] = [...(donnees.cases ?? [])];
       </div>
     ))}
   </div>
-</section>
+</Bloc>
 
 <script>
   const lire = (cle: string) => { try { return localStorage.getItem(cle); } catch { return null; } };
@@ -67,7 +68,6 @@ const cases: any[] = [...(donnees.cases ?? [])];
 </script>
 
 <style>
-  .calendrier { max-width: 70rem; margin: 3rem auto; padding: 0 1.25rem; }
   .sur { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
   h2 { font-size: 2rem; margin-bottom: 0.5rem; }
   .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
@@ -75,10 +75,10 @@ const cases: any[] = [...(donnees.cases ?? [])];
   .case:hover { transform: scale(1.04) rotate(-1deg); }
   .case.ouverte { border-style: solid; background: var(--color-primary, #1f9d8a); color: #fff; }
   .case.fermee { opacity: 0.45; font-size: 1.1rem; }
-  dialog { margin: auto; width: min(34rem, 92vw); max-height: 85vh; padding: 1.5rem; border: 0; border-radius: 1rem; background: #fff; color: #0b1220; }
+  dialog { margin: auto; width: min(34rem, 92vw); max-height: 85vh; padding: 1.5rem; border: 0; border-radius: 1rem; background: #fff; color: #0b1220; text-align: left; }
   dialog::backdrop { background: rgb(0 0 0 / 0.6); }
   dialog img { width: 100%; border-radius: 0.5rem; margin-bottom: 1rem; }
-  dialog h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  dialog h3 { font-size: 1.4rem; margin-bottom: 0.5rem; color: #0b1220; }
   dialog a { display: inline-block; margin-top: 1rem; text-decoration: underline; }
   .texte { white-space: pre-line; }
   .fermer { float: right; cursor: pointer; font-size: 1.2rem; margin-left: 1rem; }
