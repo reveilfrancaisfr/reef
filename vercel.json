@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/fr/",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": "https://reveilfrancais\\.vercel\\.app/.*"
+        }
+      ]
+    }
+  ]
+}
