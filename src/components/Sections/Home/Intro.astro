@@ -1,0 +1,51 @@
+---
+// src/components/Sections/Home/Intro.astro - le lever de soleil à l'entrée du site, une fois par visite.
+import d from "../../../donnees/intro.json";
+---
+
+{d.actif && (
+  <dialog class="rf-intro" aria-label="Bienvenue">
+    <div class="rayons" aria-hidden="true"></div>
+    <div class="soleil" aria-hidden="true"></div>
+    <div class="contenu">
+      <img src="/medias/logo.png" alt="Réveil Français" />
+      <p class="bleu">{d.ligne1}</p>
+      <p class="blanc">{d.ligne2}</p>
+      <p class="rouge">{d.ligne3}</p>
+      <form method="dialog"><button>{d.bouton} →</button></form>
+    </div>
+  </dialog>
+)}
+
+<script>
+  const ouvrir = () => {
+    const i = document.querySelector<HTMLDialogElement>(".rf-intro");
+    if (!i || i.open) return;
+    try {
+      if (sessionStorage.getItem("rf-intro")) return;
+      sessionStorage.setItem("rf-intro", "1");
+    } catch {}
+    i.showModal();
+  };
+  ouvrir();
+  document.addEventListener("astro:page-load", ouvrir);
+</script>
+
+<style>
+  .rf-intro { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; overflow: hidden; background: linear-gradient(#1701ac 0%, #6a4fd0 45%, #ff3325 80%, #ffb27a); }
+  .rf-intro[open] { display: flex; align-items: safe center; justify-content: center; }
+  .rayons { position: absolute; left: 50%; top: 100%; width: 300vmax; height: 300vmax; margin: -150vmax; border-radius: 50%; opacity: .22; background: repeating-conic-gradient(#000068 0 8deg, #fff 8deg 16deg, #ff3325 16deg 24deg); animation: rayons 2.5s backwards, tour 60s linear infinite; }
+  .soleil { position: absolute; left: 50%; bottom: -46vmin; width: 95vmin; height: 95vmin; margin-left: -47.5vmin; border-radius: 50%; background: radial-gradient(#fff 0 52%, #fff3d6 62%, transparent 71%); animation: leve 2.6s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .contenu { position: relative; display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 1.5rem; text-align: center; }
+  .contenu > * { animation: monte .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .contenu > :nth-child(1) { animation-delay: .8s; } .contenu > :nth-child(2) { animation-delay: 1.2s; } .contenu > :nth-child(3) { animation-delay: 1.5s; } .contenu > :nth-child(4) { animation-delay: 1.8s; } .contenu > :nth-child(5) { animation-delay: 2.2s; }
+  img { width: min(11rem, 40vw, 24vh); background: rgb(255 255 255 / .92); padding: .75rem; border-radius: 1.5rem; }
+  p { margin: 0; padding: 0 .4em; border-radius: 999px; font-weight: 800; text-transform: uppercase; line-height: 1.2; font-size: min(10vw, 9vh, 6rem); }
+  .bleu { background: #000068; color: #fff; } .blanc { background: #fff; color: #000068; } .rouge { background: #ff3325; color: #fff; }
+  button { margin-top: 1rem; background: #000068; color: #fff; font-weight: 700; padding: 1.1rem 2rem; border-radius: 999px; cursor: pointer; }
+  @keyframes leve { from { transform: translateY(70vmin); } }
+  @keyframes rayons { from { opacity: 0; scale: .2; } }
+  @keyframes tour { to { rotate: 360deg; } }
+  @keyframes monte { from { opacity: 0; transform: translateY(60px); } }
+  @media (prefers-reduced-motion: reduce) { .rayons, .soleil, .contenu > * { animation: none; } }
+</style>

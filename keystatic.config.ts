@@ -1,3 +1,4 @@
+import { ecranEntree } from './src/keystatic/intro';
 import { campagne, casesCalendrier } from './src/keystatic/campagne';
 import { afficheAccueil } from './src/keystatic/affiche';
 import { config } from '@keystatic/core';
@@ -62,7 +63,7 @@ export default config({
       'Pages libres': ['pagesLibres'],
       'Documents joints': ['textesDocumentsFr', 'textesDocumentsEn'],
       'Galerie photo': ['textesGalerieFr', 'textesGalerieEn'],
-      Accueil: ['afficheAccueil', 'accueilFr', 'accueilEn', 'dispositionAccueil'],
+      Accueil: ['afficheAccueil', 'ecranEntree', 'accueilFr', 'accueilEn', 'dispositionAccueil'],
       'Identité du site': ['identiteSite'],
       'Apparence du site': ['apparenceSite'],
       'Navigation et pied de page': ['siteFr', 'siteEn'],
@@ -101,6 +102,7 @@ export default config({
     ficheSujetEn,
   },
   singletons: {
+    ecranEntree,
     campagne,
     afficheAccueil,
     accueilFr,

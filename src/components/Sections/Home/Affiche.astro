@@ -1,12 +1,14 @@
 ---
 // src/components/Sections/Home/Affiche.astro - accueil français style affiche. Textes : src/donnees/affiche-accueil.json (Keystatic).
 import d from "../../../donnees/affiche-accueil.json";
+import Intro from "./Intro.astro";
 import Compte from "../Campagne/Compte.astro";
 const { partie } = Astro.props as { partie: "haut" | "bas" };
 ---
 
 {partie === "haut" ? (
   <Fragment>
+    <Intro />
     <section class="rf-hero">
       <h1><span>{d.titre1}</span><span>{d.titre2}</span><span>{d.titre3}</span></h1>
       <p>{d.accroche}</p>
