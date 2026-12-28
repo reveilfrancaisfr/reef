@@ -3,55 +3,54 @@
   "compilerOptions": {
     "strictNullChecks": true,
     "allowJs": true,
-    "baseUrl": ".",
     "paths": {
       "@components/*": [
-        "src/components/*"
+        "./src/components/*"
       ],
       "@config/*": [
-        "src/config/*"
+        "./src/config/*"
       ],
       "@layouts/*": [
-        "src/layouts/*"
+        "./src/layouts/*"
       ],
       "@styles/*": [
-        "src/styles/*"
+        "./src/styles/*"
       ],
       "@js/*": [
-        "src/js/*"
+        "./src/js/*"
       ],
       "@assets/*": [
-        "src/assets/*"
+        "./src/assets/*"
       ],
       "@i18n": [
-        "src/i18n/index.ts"
+        "./src/i18n/index.ts"
       ],
       "@i18n/*": [
-        "src/i18n/*"
+        "./src/i18n/*"
       ],
       "@moteur/source": [
-        "src/moteur/source.fichiers.ts"
+        "./src/moteur/source.fichiers.ts"
       ],
       "@moteur/TexteRiche.astro": [
-        "src/moteur/TexteRiche.emdash.astro"
+        "./src/moteur/TexteRiche.emdash.astro"
       ],
       "@moteur/live": [
-        "src/moteur/live.fichiers.ts"
+        "./src/moteur/live.fichiers.ts"
       ],
       "@moteur/texte-riche": [
-        "src/moteur/texte-riche.fichiers.astro"
+        "./src/moteur/texte-riche.fichiers.astro"
       ],
       "@moteur/cadre-base": [
-        "src/moteur/cadre.fichiers.ts"
+        "./src/moteur/cadre.fichiers.ts"
       ],
       "@moteur/courriels": [
-        "src/moteur/extensions/courriels/formulaire.fichiers.ts"
+        "./src/moteur/extensions/courriels/formulaire.fichiers.ts"
       ],
       "@moteur/catalogue-emdash": [
-        "src/moteur/catalogue-emdash.d.ts"
+        "./src/moteur/catalogue-emdash.d.ts"
       ],
       "@moteur/*": [
-        "src/moteur/*"
+        "./src/moteur/*"
       ]
     }
   },
