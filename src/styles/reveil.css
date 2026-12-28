@@ -1,0 +1,72 @@
+/* src/styles/reveil.css - l'habillage Réveil Français (charte 2026). Supprimer son import dans BaseLayout.astro revient au thème. */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,300&display=swap");
+
+:root {
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --color-reef-300: #b9b4f0; --color-reef-400: #ff6b60; --color-reef-500: #ff3325; --color-reef-600: #1701ac; --color-reef-700: #000068;
+  --color-coral-400: #ff6b60; --color-coral-600: #ff3325; --color-coral-700: #c91f14;
+  --color-ink-600: #33336f; --color-ink-800: #0b0b55; --color-ink-900: #06063f; --color-ink-950: #000030;
+  --radius-card: 2rem; --radius-panel: 2.5rem;
+}
+
+[data-header-track] nav img { height: 2.9rem !important; }
+[data-header-track] nav a:has(img) > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.rf-hero { position: relative; isolation: isolate; overflow: hidden; background: #1701ac; color: #fff; padding: 9rem 6% 5rem; display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+.rf-hero::after { content: ""; position: absolute; z-index: -1; width: 32rem; height: 32rem; right: -8rem; top: 5rem; background: #ff3325; opacity: .55; filter: blur(10px); border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; animation: rf-forme 12s ease-in-out infinite alternate; }
+.rf-hero h1 { display: flex; flex-direction: column; align-items: flex-start; font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 7.5vw, 6rem); line-height: 1.2; margin: 0; }
+.rf-hero h1 span { border-radius: 999px; padding: 0 .4em; animation: rf-entree .8s backwards; }
+.rf-hero h1 span:nth-child(1) { background: #000068; rotate: -1.5deg; }
+.rf-hero h1 span:nth-child(2) { background: #fff; color: #000068; rotate: 1deg; animation-delay: .15s; }
+.rf-hero h1 span:nth-child(3) { background: #ff3325; rotate: -1deg; animation-delay: .3s; }
+.rf-hero p { max-width: 38rem; font-size: 1.15rem; }
+
+.rf-boutons { display: flex; flex-wrap: wrap; gap: 1rem; }
+.rf-btn { display: inline-block; align-self: flex-start; background: #fff; color: #000068; font-weight: 700; padding: 1rem 1.7rem; border-radius: 999px; transition: transform .25s; }
+.rf-btn.rouge { background: #ff3325; color: #fff; }
+.rf-btn:hover { transform: translateY(-3px); }
+
+.rf-bandeau { overflow: hidden; white-space: nowrap; background: #ff3325; color: #fff; padding: .9rem 0; font: 400 1.6rem "Anton", Impact, sans-serif; text-transform: uppercase; }
+.rf-bandeau > div { display: inline-flex; animation: rf-defile 30s linear infinite; }
+
+.rf-section { padding: 4.5rem 6%; display: flex; flex-direction: column; gap: 1.75rem; }
+.rf-section h2 { font: 400 clamp(2.1rem, 4vw, 3.2rem) / 1.2 "Anton", Impact, sans-serif; text-transform: uppercase; margin: 0; }
+.rf-bleu { background: #000068; color: #fff; border-radius: 3rem; margin: 0 .75rem; }
+.rf-rouge { background: #ff3325; color: #fff; border-radius: 3rem; margin: 2rem .75rem; }
+.rf-rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+.rf-carte { background: #fff; color: #000068; border-radius: 2rem; padding: 1.75rem; transition: transform .3s, rotate .3s; rotate: -1deg; }
+.rf-carte:nth-child(even) { rotate: 1deg; }
+.rf-carte:hover { rotate: 0deg; transform: translateY(-8px); }
+.rf-carte h3, .rf-grille summary { font: 400 1.5rem / 1.3 "Anton", Impact, sans-serif; text-transform: uppercase; }
+.rf-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; align-items: start; }
+.rf-grille details { background: #ff3325; color: #fff; border-radius: 1.5rem; padding: 1.25rem 1.5rem; }
+.rf-grille summary { cursor: pointer; }
+.rf-grille p { margin-top: .75rem; }
+
+.rf-candidate { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); align-items: center; }
+.rf-candidate img { width: 100%; max-width: 24rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; justify-self: center; animation: rf-flotte 6s ease-in-out infinite; }
+.rf-candidate > div { display: flex; flex-direction: column; gap: 1rem; }
+.rf-sur { color: #ff3325; font-weight: 700; text-transform: uppercase; }
+.rf-candidate blockquote { font-style: italic; font-weight: 300; font-size: 1.5rem; }
+.dark .rf-candidate { color: #fff; }
+
+.rf-barre { display: none; }
+
+@media (max-width: 800px) {
+  .rf-hero { padding: 7rem 1.25rem 2.5rem; border-radius: 0 0 2.5rem 2.5rem; }
+  .rf-section { padding: 2.75rem 1.25rem; }
+  .rf-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: .5rem; scrollbar-width: none; }
+  .rf-carte { flex: 0 0 78%; scroll-snap-align: start; }
+  .rf-barre { display: flex; position: fixed; z-index: 40; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); padding: .35rem; border-radius: 999px; background: rgb(255 255 255 / .75); backdrop-filter: blur(18px) saturate(1.8); -webkit-backdrop-filter: blur(18px) saturate(1.8); box-shadow: 0 10px 30px rgb(0 0 104 / .25); color: #000068; }
+  .rf-barre a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 3.25rem; font-size: .7rem; font-weight: 700; border-radius: 999px; }
+  .rf-barre a:last-child { background: #ff3325; color: #fff; }
+  .rf-barre span { font-size: 1.2rem; }
+  body:has(.rf-barre) { padding-bottom: 5.5rem; }
+}
+
+@keyframes rf-entree { from { opacity: 0; transform: translateX(-60px); } }
+@keyframes rf-defile { to { transform: translateX(-50%); } }
+@keyframes rf-flotte { 50% { translate: 0 -16px; } }
+@keyframes rf-forme { to { border-radius: 60% 40% 35% 65% / 55% 62% 38% 45%; translate: -60px 40px; rotate: 25deg; } }
+@media (prefers-reduced-motion: reduce) { .rf-hero::after, .rf-hero span, .rf-bandeau > div, .rf-candidate img { animation: none; } }

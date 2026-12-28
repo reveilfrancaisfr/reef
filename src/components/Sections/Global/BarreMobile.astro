@@ -1,0 +1,15 @@
+---
+// src/components/Sections/Global/BarreMobile.astro - la barre du bas sur téléphone (pages françaises).
+const liens = [
+  ["⌂", "Accueil", "/fr/"],
+  ["☰", "Articles", "/fr/blog/"],
+  ["★", "Candidate", "/fr/p/presentation-candidate/"],
+  ["♥", "Rejoindre", "/fr/contact/"],
+];
+---
+
+{Astro.url.pathname.startsWith("/fr") && (
+  <nav class="rf-barre" aria-label="Navigation rapide">
+    {liens.map(([icone, nom, url]) => <a href={url}><span aria-hidden="true">{icone}</span>{nom}</a>)}
+  </nav>
+)}

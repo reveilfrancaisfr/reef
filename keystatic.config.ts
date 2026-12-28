@@ -1,3 +1,4 @@
+import { afficheAccueil } from './src/keystatic/affiche';
 import { config } from '@keystatic/core';
 import { accueilEn, accueilFr, dispositionAccueil } from './src/keystatic/accueil';
 import { apparenceSite } from './src/keystatic/apparence-site';
@@ -59,7 +60,7 @@ export default config({
       'Pages libres': ['pagesLibres'],
       'Documents joints': ['textesDocumentsFr', 'textesDocumentsEn'],
       'Galerie photo': ['textesGalerieFr', 'textesGalerieEn'],
-      Accueil: ['accueilFr', 'accueilEn', 'dispositionAccueil'],
+      Accueil: ['afficheAccueil', 'accueilFr', 'accueilEn', 'dispositionAccueil'],
       'Identité du site': ['identiteSite'],
       'Apparence du site': ['apparenceSite'],
       'Navigation et pied de page': ['siteFr', 'siteEn'],
@@ -97,6 +98,7 @@ export default config({
     ficheSujetEn,
   },
   singletons: {
+    afficheAccueil,
     accueilFr,
     accueilEn,
     dispositionAccueil,

@@ -1,0 +1,84 @@
+{
+  "titre1": "Réveil Français",
+  "titre2": "Le parti de la",
+  "titre3": "France d’abord",
+  "accroche": "Pour l’avenir de la France, pour le futur de la jeunesse et pour notre place dans le monde.",
+  "bandeau": "La France décide chez elle ★ Sauvons nos artisans ★ Relevons la France ★",
+  "candidateNom": "Alix Lacroix",
+  "candidatePhoto": "/medias/reveil-alix.jpg",
+  "candidateTexte": "Née à Clermont-Ferrand, dirigeante d’une entreprise de charpente et de couverture, elle veut redonner de l’air à ceux qui travaillent.",
+  "citation": "Je ne vous promets ni miracle ni slogans.",
+  "defendons": [
+    {
+      "titre": "La nation",
+      "texte": "Une communauté de destin, fondée sur une histoire, une culture et des valeurs partagées."
+    },
+    {
+      "titre": "L’autorité de l’État",
+      "texte": "Seule garante de l’ordre public et de l’égalité de tous devant la loi."
+    },
+    {
+      "titre": "Le patrimoine",
+      "texte": "Monuments, paysages, traditions et mémoire : le préserver et le transmettre."
+    },
+    {
+      "titre": "La souveraineté",
+      "texte": "La capacité de la France à décider elle-même de son destin."
+    },
+    {
+      "titre": "Le travail et l’industrie",
+      "texte": "Reconstruire une industrie forte sur notre sol."
+    },
+    {
+      "titre": "Les entreprises",
+      "texte": "Une fiscalité simplifiée pour nos PME et nos artisans."
+    }
+  ],
+  "combattons": [
+    {
+      "titre": "Le sentiment d’abandon",
+      "texte": "La fermeture des services publics dans les zones rurales et périurbaines."
+    },
+    {
+      "titre": "L’impunité et l’insécurité",
+      "texte": "Nous voulons une justice plus ferme et une présence policière renforcée."
+    },
+    {
+      "titre": "L’immigration clandestine",
+      "texte": "Nous défendons une immigration maîtrisée, décidée par la nation."
+    },
+    {
+      "titre": "Le chômage",
+      "texte": "Formation, embauche simplifiée et soutien à l’activité."
+    },
+    {
+      "titre": "La désindustrialisation",
+      "texte": "Relocaliser la production stratégique."
+    },
+    {
+      "titre": "La dépendance économique",
+      "texte": "Énergie, matières premières et technologies critiques."
+    }
+  ],
+  "charteTitre": "Notre charte éthique",
+  "charte": [
+    {
+      "titre": "La République",
+      "texte": "Liberté, Égalité, Fraternité, laïcité, État de droit et respect du résultat des urnes."
+    },
+    {
+      "titre": "Des comptes publiés",
+      "texte": "Comptes certifiés chaque année, aucun argent d’une puissance étrangère."
+    },
+    {
+      "titre": "Un débat honnête",
+      "texte": "Si nous nous trompons, nous le reconnaissons publiquement."
+    },
+    {
+      "titre": "Aucune place pour la haine",
+      "texte": "Aucun propos ni comportement discriminatoire n’est toléré."
+    }
+  ],
+  "appelTitre": "Réveillons la France",
+  "appelTexte": "Tous les citoyens attachés à leur pays sont appelés à nous rejoindre."
+}

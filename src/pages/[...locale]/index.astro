@@ -10,6 +10,7 @@
 // peut trier differemment d'une section a l'autre.
 import Footer from "@components/Sections/Global/Footer.astro";
 import Navbar from "@components/Sections/Global/Navbar.astro";
+import Affiche from "@components/Sections/Home/Affiche.astro";
 import FeaturedPost from "@components/Sections/Home/FeaturedPost.astro";
 import FilmScene from "@components/Sections/Home/FilmScene.astro";
 import Hero from "@components/Sections/Home/Hero.astro";
@@ -157,8 +158,17 @@ const schemas = [
         que l'ouverture prevoit seule. En style, pas en classe : la feuille du
         theme ne change pas. */}
     {premier !== undefined && premier !== "hero" && <div aria-hidden="true" style="height:3rem"></div>}
+    {locale === "fr" && (
+      <Fragment>
+        <Affiche partie="haut" />
+        {featured && <FeaturedPost entry={featured} />}
+        {latest.length > 0 && <LatestPosts posts={latest} />}
+        <Affiche partie="bas" />
+        <NewsletterInvite />
+      </Fragment>
+    )}
     {
-      blocs.map((bloc) =>
+      (locale === "fr" ? [] : blocs).map((bloc) =>
         bloc === "hero" ? (
           voir("hero") && <Hero {ledger} textes={ks} />
         ) : bloc === "bande-sujets" ? (

@@ -1,0 +1,50 @@
+---
+// src/components/Sections/Home/Affiche.astro - accueil français style affiche. Textes : src/donnees/affiche-accueil.json (Keystatic).
+import d from "../../../donnees/affiche-accueil.json";
+const { partie } = Astro.props as { partie: "haut" | "bas" };
+---
+
+{partie === "haut" ? (
+  <Fragment>
+    <section class="rf-hero">
+      <h1><span>{d.titre1}</span><span>{d.titre2}</span><span>{d.titre3}</span></h1>
+      <p>{d.accroche}</p>
+      <div class="rf-boutons">
+        <a class="rf-btn rouge" href="/fr/topics/">Découvrir notre parti</a>
+        <a class="rf-btn" href="/fr/p/presentation-candidate/">Notre candidate</a>
+      </div>
+    </section>
+    <div class="rf-bandeau" aria-hidden="true"><div>{[1, 2, 3, 4].map(() => <span>{d.bandeau}&nbsp;</span>)}</div></div>
+    <section class="rf-section rf-candidate">
+      <img src={d.candidatePhoto || "/medias/reveil-alix.jpg"} alt={d.candidateNom} />
+      <div>
+        <p class="rf-sur">Élection présidentielle 2027</p>
+        <h2>{d.candidateNom}</h2>
+        <p>{d.candidateTexte}</p>
+        <blockquote>« {d.citation} »</blockquote>
+        <a class="rf-btn rouge" href="/fr/blog/lettre-de-candidature/">Lire sa lettre aux Français</a>
+      </div>
+    </section>
+    <section class="rf-section rf-bleu">
+      <h2>Nous défendons</h2>
+      <div class="rf-rail">{d.defendons.map((c) => <article class="rf-carte"><h3>{c.titre}</h3><p>{c.texte}</p></article>)}</div>
+    </section>
+    <section class="rf-section">
+      <h2>Nous combattons</h2>
+      <div class="rf-grille">{d.combattons.map((c) => <details><summary>{c.titre}</summary><p>{c.texte}</p></details>)}</div>
+    </section>
+  </Fragment>
+) : (
+  <Fragment>
+    <section class="rf-section rf-bleu">
+      <h2>{d.charteTitre}</h2>
+      <div class="rf-rail">{d.charte.map((c) => <article class="rf-carte"><h3>{c.titre}</h3><p>{c.texte}</p></article>)}</div>
+      <a class="rf-btn" href="/fr/blog/notre-charte-ethique/">Lire la charte</a>
+    </section>
+    <section class="rf-section rf-rouge">
+      <h2>{d.appelTitre}</h2>
+      <p>{d.appelTexte}</p>
+      <a class="rf-btn" href="/fr/contact/">Rejoindre notre combat</a>
+    </section>
+  </Fragment>
+)}

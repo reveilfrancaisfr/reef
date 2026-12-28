@@ -8,6 +8,8 @@ import { ThemeInit } from "@components/ui/theme-toggle";
 import { getLocale, localeMeta } from "@i18n";
 import BaseHead from "@layouts/BaseHead.astro";
 import "@styles/global.css";
+import "@styles/reveil.css";
+import BarreMobile from "@components/Sections/Global/BarreMobile.astro";
 import { cssApparenceDuSite } from "@moteur/apparence-keystatic";
 import CadreDuSite from "@moteur/CadreDuSite.astro";
 
@@ -47,6 +49,7 @@ const apparence = await cssApparenceDuSite();
   </head>
   <body>
     <slot />
+    <BarreMobile />
     {/* La traduction automatique des pages sans jumelle (reglage Keystatic "Identite du site", decoche par defaut) : rien tant qu'il l'est. */}
     <TraductionAuto />
     {/* En mode edition seulement, le panneau des liens vers ce que la barre ne touche pas (menus, reglages). Sinon, rien. */}
