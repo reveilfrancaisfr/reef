@@ -8,7 +8,10 @@ interface Props {
 }
 
 const { donnees } = Astro.props;
-const cases: any[] = [...(donnees.cases ?? [])];
+const fichiers = import.meta.glob<any>("../../contenu/cases/*.json", { eager: true, import: "default" });
+const cases: any[] = donnees.cases?.length
+  ? donnees.cases
+  : Object.values(fichiers).sort((a, b) => a.ordre - b.ordre).map((c) => ({ ...c, numero: String(c.ordre), titre: c.titre || "Bientôt" }));
 ---
 
 <Bloc apparence={donnees.apparence} classe="calendrier">

@@ -168,3 +168,31 @@ section[aria-labelledby="next-title"] { background: #000068; border: 0; border-r
 .rf-raccourcis a:hover { background: #000068; color: #fff; }
 .rf-raccourcis i { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #ff3325; color: #fff; font-style: normal; font-size: 1.4rem; }
 @media (max-width: 800px) { .rf-mosaique li:nth-child(n) { grid-column: 1 / -1; } .rf-mosaique a { min-height: 12rem; } }
+
+/* ---- La campagne ---- */
+.rf-compte { text-align: center; padding: 3rem 1rem; }
+.rf-compte h2, .rf-bloc h2 { font: 400 clamp(2rem, 4vw, 3rem) / 1.25 "Anton", Impact, sans-serif; text-transform: uppercase; margin-bottom: 1.5rem; color: var(--reef-foreground); }
+.rf-compte > div { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+.rf-compte p { display: flex; flex-direction: column; justify-content: center; width: 8.5rem; height: 8.5rem; border-radius: 2rem; background: #000068; color: #fff; rotate: -2deg; }
+.rf-compte p:nth-child(even) { rotate: 2deg; background: #ff3325; }
+.rf-compte b { font: 400 3.5rem / 1.2 "Anton", Impact, sans-serif; font-variant-numeric: tabular-nums; }
+.rf-bloc { padding-block: 2.5rem; }
+.rf-frise { position: relative; display: flex; flex-direction: column; gap: 1.25rem; border-left: 6px solid #000068; padding-left: 2rem; margin-left: .75rem; }
+.rf-frise li { position: relative; background: #eeedfb; color: #000068; border-radius: 1.75rem; padding: 1.25rem 1.75rem; }
+.rf-frise li::before { content: ""; position: absolute; left: calc(-2rem - 14px); top: 1.5rem; width: 22px; height: 22px; border-radius: 50%; background: #ff3325; border: 4px solid #fff; }
+.rf-frise li.a-venir { background: #000068; color: #fff; }
+.rf-frise li.a-venir::after { content: "À venir"; position: absolute; top: 1rem; right: 1rem; background: #ff3325; color: #fff; border-radius: 999px; padding: .15rem .8rem; font-size: .75rem; font-weight: 700; }
+.rf-frise time { font-weight: 700; font-size: .85rem; }
+.rf-frise h3 { font-size: 1.35rem; font-weight: 800; }
+.rf-faq { display: grid; gap: .75rem; max-width: 52rem; }
+.rf-faq details { background: #eeedfb; color: #000068; border-radius: 1.5rem; padding: 0 1.5rem; }
+.rf-faq details[open] { background: #1701ac; color: #fff; }
+.rf-faq summary { cursor: pointer; font-weight: 800; padding: 1.25rem 0; }
+.rf-faq p { padding-bottom: 1.25rem; }
+.rf-idees { display: flex; flex-direction: column; gap: 1rem; background: #ff3325; color: #fff; border-radius: 2.5rem; padding: 2rem; max-width: 44rem; margin-inline: auto; }
+.rf-idees h2 { color: #fff; margin: 0; }
+.rf-idees label { display: flex; flex-direction: column; gap: .35rem; font-weight: 700; }
+.rf-idees :is(input, textarea) { background: #fff; color: #000068; border-radius: 1.25rem; padding: .85rem 1.2rem; font-weight: 400; }
+.rf-idees button { align-self: flex-start; background: #000068; color: #fff; font-weight: 700; border-radius: 999px; padding: 1rem 1.75rem; cursor: pointer; }
+@media (max-width: 1450px) { [data-header-track] nav :is(a, span) { font-size: .82rem; white-space: nowrap; } [data-header-track] nav li a { padding-inline: .5rem; } [data-header-track] nav { gap: .5rem; } }
+@media (max-width: 800px) { .rf-compte > div { gap: .5rem; } .rf-compte p { width: 4.6rem; height: 5.5rem; border-radius: 1.25rem; font-size: .75rem; } .rf-compte b { font-size: 2rem; } .rf-frise li.a-venir::after { position: static; display: inline-block; } }

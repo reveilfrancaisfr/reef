@@ -1,6 +1,7 @@
 ---
 // src/components/Sections/Home/Affiche.astro - accueil français style affiche. Textes : src/donnees/affiche-accueil.json (Keystatic).
 import d from "../../../donnees/affiche-accueil.json";
+import Compte from "../Campagne/Compte.astro";
 const { partie } = Astro.props as { partie: "haut" | "bas" };
 ---
 
@@ -15,6 +16,7 @@ const { partie } = Astro.props as { partie: "haut" | "bas" };
       </div>
     </section>
     <div class="rf-bandeau" aria-hidden="true"><div>{[1, 2, 3, 4].map(() => <span>{d.bandeau}&nbsp;</span>)}</div></div>
+    <Compte />
     <section class="rf-section rf-candidate">
       <img src={d.candidatePhoto || "/medias/reveil-alix.jpg"} alt={d.candidateNom} />
       <div>

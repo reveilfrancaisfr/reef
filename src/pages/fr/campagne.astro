@@ -1,0 +1,59 @@
+---
+// src/pages/fr/campagne.astro - la page "La campagne" : compte à rebours, frise, questions, boîte à idées.
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Navbar from "@components/Sections/Global/Navbar.astro";
+import Footer from "@components/Sections/Global/Footer.astro";
+import PageHero from "@components/Sections/Global/PageHero.astro";
+import Compte from "@components/Sections/Campagne/Compte.astro";
+import d from "../../donnees/campagne.json";
+import identite from "../../donnees/identite-site.json";
+
+const jour = (x: string) => new Date(x + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+const frise = [...d.frise].sort((a, b) => (a.date ?? "").localeCompare(b.date ?? ""));
+---
+
+<BaseLayout title="La campagne" description="La campagne du Réveil Français : compte à rebours, dates, questions et boîte à idées.">
+  <Navbar />
+  <main id="content">
+    <PageHero eyebrow="Présidentielle 2027" title="Suivez la campagne" accentWord="campagne" lede="Les dates marquantes, vos questions et vos idées." crumbs={[{ label: "La campagne" }]} />
+    <Compte />
+    <section class="container-page rf-bloc">
+      <h2>{d.friseTitre}</h2>
+      <ol class="rf-frise">
+        {frise.map((e) => (
+          <li data-date={e.date}>
+            <time datetime={e.date}>{e.date ? jour(e.date) : ""}</time>
+            <h3>{e.titre}</h3>
+            <p>{e.texte}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="container-page rf-bloc">
+      <h2>{d.faqTitre}</h2>
+      <div class="rf-faq">{d.faq.map((q) => <details><summary>{q.question}</summary><p>{q.reponse}</p></details>)}</div>
+    </section>
+    <section class="container-page rf-bloc">
+      <form class="rf-idees" data-courriel={identite.email}>
+        <h2>{d.ideesTitre}</h2>
+        <p>{d.ideesTexte}</p>
+        <label>Votre prénom<input name="prenom" /></label>
+        <label>Votre idée<textarea name="idee" rows="4" required></textarea></label>
+        <button type="submit">Envoyer mon idée</button>
+      </form>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  const aujourdhui = new Date().toLocaleDateString("en-CA");
+  document.querySelectorAll<HTMLElement>(".rf-frise li").forEach((li) => li.classList.toggle("a-venir", (li.dataset.date ?? "") > aujourdhui));
+  const f = document.querySelector<HTMLFormElement>(".rf-idees");
+  f?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = new FormData(f);
+    const corps = `${v.get("idee")}\n\n${v.get("prenom") ?? ""}`;
+    location.href = `mailto:${f.dataset.courriel}?subject=${encodeURIComponent("Boîte à idées")}&body=${encodeURIComponent(corps)}`;
+  });
+</script>

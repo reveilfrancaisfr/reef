@@ -1,0 +1,66 @@
+{
+  "dateScrutin": "2027-03-23",
+  "compteTitre": "Avant le scrutin (élection fictive)",
+  "faqTitre": "Vos questions, nos réponses",
+  "faq": [
+    {
+      "question": "Qui est votre candidate ?",
+      "reponse": "Alix Lacroix, née à Clermont-Ferrand, dirige une entreprise de charpente et de couverture. Elle se présente à l’élection présidentielle de 2027."
+    },
+    {
+      "question": "Que proposez-vous pour les entreprises ?",
+      "reponse": "Alléger les charges et les normes, simplifier la fiscalité des PME et des artisans, et soutenir celles qui investissent sur notre territoire."
+    },
+    {
+      "question": "Et pour l’industrie ?",
+      "reponse": "Relocaliser les productions stratégiques et réduire notre dépendance à l’égard de l’étranger."
+    },
+    {
+      "question": "Que proposez-vous sur la sécurité et l’immigration ?",
+      "reponse": "Une justice plus ferme, des forces de l’ordre présentes sur le terrain, des frontières mieux contrôlées et une immigration maîtrisée."
+    },
+    {
+      "question": "Et pour les territoires ?",
+      "reponse": "Rouvrir des services publics, soutenir les campagnes et les villes moyennes, protéger notre patrimoine."
+    },
+    {
+      "question": "Comment les Français décideront-ils ?",
+      "reponse": "Par le référendum et la souveraineté retrouvée, dans le respect de la démocratie et de la liberté."
+    }
+  ],
+  "friseTitre": "La campagne (scénario fictif)",
+  "frise": [
+    {
+      "date": "2026-10-12",
+      "titre": "Lettre de candidature",
+      "texte": "Alix Lacroix écrit au peuple de France."
+    },
+    {
+      "date": "2026-10-16",
+      "titre": "Manifeste politique",
+      "texte": "Ce que nous défendons et ce que nous combattons."
+    },
+    {
+      "date": "2026-10-17",
+      "titre": "Charte éthique",
+      "texte": "Les règles que signent nos adhérents et nos candidats."
+    },
+    {
+      "date": "2026-10-24",
+      "titre": "Charte graphique",
+      "texte": "L’identité du Réveil Français."
+    },
+    {
+      "date": "2026-11-01",
+      "titre": "Communiqué",
+      "texte": "Réveil Français prend la parole."
+    },
+    {
+      "date": "2027-03-23",
+      "titre": "Jour du scrutin",
+      "texte": "Élection présidentielle fictive."
+    }
+  ],
+  "ideesTitre": "La boîte à idées",
+  "ideesTexte": "Proposez-nous une mesure. Elle partira par e-mail à l’équipe."
+}

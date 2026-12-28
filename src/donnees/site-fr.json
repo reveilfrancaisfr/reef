@@ -22,6 +22,11 @@
         "nouvelOnglet": false
       },
       {
+        "texte": "La campagne",
+        "lien": "/fr/campagne/",
+        "nouvelOnglet": false
+      },
+      {
         "texte": "Contact",
         "lien": "/fr/contact/",
         "nouvelOnglet": false

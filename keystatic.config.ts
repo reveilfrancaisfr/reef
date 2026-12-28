@@ -1,3 +1,4 @@
+import { campagne, casesCalendrier } from './src/keystatic/campagne';
 import { afficheAccueil } from './src/keystatic/affiche';
 import { config } from '@keystatic/core';
 import { accueilEn, accueilFr, dispositionAccueil } from './src/keystatic/accueil';
@@ -53,6 +54,7 @@ export default config({
   // Le menu de gauche de l'interface, range par theme.
   ui: {
     navigation: {
+      Campagne: ['campagne', 'casesCalendrier'],
       Articles: ['articlesFr', 'articlesEn'],
       'Auteurs et sujets': ['ficheAuteurFr', 'ficheAuteurEn', 'ficheSujetFr', 'ficheSujetEn'],
       // Les formulaires de src/keystatic/pages-articles.ts : un nouveau formulaire s'y ajoute sans rouvrir ce fichier.
@@ -89,6 +91,7 @@ export default config({
     },
   },
   collections: {
+    casesCalendrier,
     pagesLibres,
     articlesFr,
     articlesEn,
@@ -98,6 +101,7 @@ export default config({
     ficheSujetEn,
   },
   singletons: {
+    campagne,
     afficheAccueil,
     accueilFr,
     accueilEn,

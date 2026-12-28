@@ -1,0 +1,23 @@
+---
+// src/components/Sections/Campagne/Compte.astro - compte à rebours jusqu'au premier tour.
+import d from "../../../donnees/campagne.json";
+---
+
+{d.dateScrutin && (
+  <section class="rf-compte" data-cible={d.dateScrutin}>
+    <h2>{d.compteTitre}</h2>
+    <div>{["jours", "heures", "minutes", "secondes"].map((u) => <p><b data-u={u}>–</b><span>{u}</span></p>)}</div>
+  </section>
+)}
+
+<script>
+  const tic = () => {
+    document.querySelectorAll<HTMLElement>(".rf-compte").forEach((s) => {
+      const r = Math.max(0, new Date(s.dataset.cible + "T08:00:00+02:00").getTime() - Date.now()) / 1000;
+      const v: Record<string, number> = { jours: r / 86400, heures: (r / 3600) % 24, minutes: (r / 60) % 60, secondes: r % 60 };
+      for (const u in v) s.querySelector(`[data-u="${u}"]`)!.textContent = String(Math.floor(v[u] ?? 0));
+    });
+  };
+  tic();
+  setInterval(tic, 1000);
+</script>
