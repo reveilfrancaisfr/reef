@@ -70,3 +70,49 @@
 @keyframes rf-flotte { 50% { translate: 0 -16px; } }
 @keyframes rf-forme { to { border-radius: 60% 40% 35% 65% / 55% 62% 38% 45%; translate: -60px 40px; rotate: 25deg; } }
 @media (prefers-reduced-motion: reduce) { .rf-hero::after, .rf-hero span, .rf-bandeau > div, .rf-candidate img { animation: none; } }
+
+/* ---- Toutes les pages ---- */
+[data-slot="page-hero"], [data-slot="post-hero"] {
+  --reef-foreground: #fff; --reef-background: #000068; --reef-muted-foreground: #e4e2ff; --reef-primary: #fff; --reef-primary-text: #fff; --reef-primary-foreground: #000068; --reef-border: rgb(255 255 255 / .3); --reef-ring: #fff;
+  color: #fff; background: #1701ac; position: relative; isolation: isolate; overflow: hidden; border: 0; border-radius: 0 0 3rem 3rem;
+}
+[data-slot="page-hero"]::after, [data-slot="post-hero"]::after {
+  content: ""; position: absolute; z-index: -1; width: 28rem; height: 28rem; right: -7rem; top: 3rem; background: #ff3325; opacity: .55; filter: blur(10px);
+  border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; animation: rf-forme 12s ease-in-out infinite alternate;
+}
+[data-slot="post-hero"] { padding-bottom: 3.5rem; margin-bottom: 2rem; }
+[data-slot="page-hero"] h1, [data-slot="post-hero"] h1 { text-transform: uppercase; font-weight: 800; line-height: 1.55; animation: rf-entree .8s backwards; }
+[data-slot="page-hero"] h1 { background: #fff; color: #000068; display: inline; padding: 0 .45em; border-radius: 999px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-slot="page-hero"] h1 .accent-script { color: #c91f14; }
+[data-slot="post-hero"] h1 { line-height: 1.2; }
+.accent-script { font-weight: inherit !important; }
+
+[data-slot="section-header"] :is(h1, h2, h3) { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0; line-height: 1.25; color: var(--reef-foreground); }
+[data-slot="section-header"] .accent-script { display: inline-block; background: #ff3325; color: #fff; border-radius: 999px; padding: 0 .35em; rotate: -1.5deg; }
+[data-slot="section-header"] > span[aria-hidden] { width: 6rem; height: .5rem; border-radius: 999px; background: linear-gradient(90deg, #000068 33%, #d9d9ee 33% 66%, #ff3325 66%); }
+
+main article:not(:has(h1)) { border-radius: 2rem; transition: transform .35s, box-shadow .35s; }
+main article:not(:has(h1)):hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgb(0 0 104 / .2); }
+main article:not(:has(h1)) img.object-cover { object-position: top; }
+
+main > section:has(input[type="email"]) { border-radius: 3rem; overflow: hidden; }
+
+/* Pied de page bleu avec les trois vagues */
+footer.bg-surface {
+  --reef-foreground: #fff; --reef-muted-foreground: #d8d6f5; --reef-primary: #fff; --reef-primary-text: #fff; --reef-primary-foreground: #000068; --reef-border: rgb(255 255 255 / .2);
+  background: #000068; color: #fff; border: 0; border-radius: 3rem 3rem 0 0; margin-top: 3rem;
+}
+footer.bg-surface::before {
+  content: ""; display: block; height: 40px; margin: 0 2.5rem; translate: 0 1.75rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' fill='none' stroke-width='4'%3E%3Cpath d='M0 10q20-8 40 0t40 0' stroke='%231701ac'/%3E%3Cpath d='M0 20q20-8 40 0t40 0' stroke='white'/%3E%3Cpath d='M0 30q20-8 40 0t40 0' stroke='%23ff3325'/%3E%3C/svg%3E") repeat-x;
+  max-width: 20rem; animation: rf-vagues 3s linear infinite;
+}
+footer.bg-surface a:has(img) img { background: #fff; border-radius: 1rem; padding: .5rem; height: 4.5rem; width: auto; display: block; }
+footer.bg-surface a:has(img) img + img { display: none; }
+
+@keyframes rf-vagues { to { background-position: 80px 0; } }
+@media (max-width: 800px) {
+  [data-slot="page-hero"], [data-slot="post-hero"] { border-radius: 0 0 2.25rem 2.25rem; }
+  [data-slot="page-hero"] h1 { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { [data-slot="page-hero"]::after, [data-slot="post-hero"]::after, [data-slot="page-hero"] h1, [data-slot="post-hero"] h1, footer.bg-surface::before { animation: none; } }
