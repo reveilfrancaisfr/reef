@@ -8,7 +8,7 @@ interface Props {
 }
 
 const liste = (Astro.props.boutons ?? [])
-  .map((b) => (b && b.texte?.trim() && adresseSure(b.lien) ? { ...b, href: adresseSure(b.lien) as string } : undefined))
+  .map((b): Record<string, any> | undefined => (b && b.texte?.trim() && adresseSure(b.lien) ? { ...b, href: adresseSure(b.lien) as string } : undefined))
   .filter((b): b is Record<string, any> => Boolean(b));
 ---
 

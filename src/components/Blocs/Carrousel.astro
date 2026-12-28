@@ -12,7 +12,7 @@ interface Props {
 const { donnees: d } = Astro.props;
 const t = useTranslations(Astro);
 const centre = d.apparence?.alignement === "centre";
-const images = ((d.images ?? []) as Record<string, any>[]).map((i) => ({ ...i, src: urlImage(i.image), lien: adresseSure(i.lien) })).filter((i) => i.src);
+const images = ((d.images ?? []) as Record<string, any>[]).map((i): Record<string, any> => ({ ...i, src: urlImage(i.image), lien: adresseSure(i.lien) })).filter((i) => i.src);
 const visibles = Number(d.visibles) || 1;
 const ratio = d.ratio || "16 / 9";
 const auto = d.defilementAuto ? Number(d.duree) || 5 : 0;
