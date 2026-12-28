@@ -113,3 +113,16 @@ const attributsDuFormulaire = envoi?.attributs ?? (marque.formulaires.contact ? 
       </form>
     </div>
   </section>
+
+<script is:inline define:vars={{ courriel: marque.email }}>
+  // Sans service d'envoi, le formulaire ouvre la messagerie du visiteur avec son message prêt à partir.
+  document.querySelectorAll('form[name="contact"]:not([action])').forEach((f) => {
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = (n) => (f.elements[n]?.value ?? "").trim();
+      const sujet = v("subject") || "Message depuis le site";
+      const corps = v("message") + "\n\n" + v("name") + "\n" + v("email");
+      location.href = "mailto:" + courriel + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
+    });
+  });
+</script>

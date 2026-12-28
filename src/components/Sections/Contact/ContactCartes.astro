@@ -1,0 +1,21 @@
+---
+// src/components/Sections/Contact/ContactCartes.astro - les trois grandes cartes en haut de la page de contact.
+import donnees from "../../../donnees/identite-site.json";
+const fr = Astro.url.pathname.startsWith("/fr");
+const p = fr ? "/fr" : "";
+const cartes = [
+  { fond: "rouge", icone: "✉", titre: fr ? "Écrivez-nous" : "Email us", texte: donnees.email, url: `mailto:${donnees.email}` },
+  { fond: "bleu", icone: "★", titre: fr ? "La candidate" : "Our candidate", texte: fr ? "Découvrir Alix Lacroix" : "Meet Alix Lacroix", url: `${p}/p/presentation-candidate/` },
+  { fond: "clair", icone: "☰", titre: fr ? "Nos articles" : "Our articles", texte: fr ? "Suivre notre actualité" : "Read our news", url: `${p}/blog/` },
+];
+---
+
+<div class="rf-contacts container-page">
+  {cartes.map((c) => (
+    <a class={`rf-contact ${c.fond}`} href={c.url}>
+      <span class="rf-ico" aria-hidden="true">{c.icone}</span>
+      <strong>{c.titre}</strong>
+      <span>{c.texte}</span>
+    </a>
+  ))}
+</div>

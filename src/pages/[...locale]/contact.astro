@@ -13,6 +13,7 @@ import Footer from "@components/Sections/Global/Footer.astro";
 import Navbar from "@components/Sections/Global/Navbar.astro";
 import PageHero from "@components/Sections/Global/PageHero.astro";
 import ContactForm from "@components/Sections/Contact/ContactForm.astro";
+import ContactCartes from "@components/Sections/Contact/ContactCartes.astro";
 import { Icon } from "@components/svg/icons";
 import { Button } from "@components/ui/button";
 import { getLocale, localePaths, localizePath } from "@i18n";
@@ -75,6 +76,7 @@ const crumbs = breadcrumbList([
       crumbs={[{ label: t.contact.crumb }]}
     />
 
+    <ContactCartes />
     <div class="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:gap-14">
       <ContactForm />
 
