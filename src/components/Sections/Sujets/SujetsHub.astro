@@ -1,0 +1,37 @@
+---
+// src/components/Sections/Sujets/SujetsHub.astro - la page "Le parti politique" : les sujets en mosaïque, puis les raccourcis.
+const { sujets, comptes, base, locale } = Astro.props;
+const slug = (id: string) => id.split("/").pop()!.replace(/\.json$/, "");
+const raccourcis = [
+  ["★", "La candidate", "/fr/p/presentation-candidate/"],
+  ["🎁", "Le calendrier", "/fr/p/calendrier/"],
+  ["✊", "Le manifeste", "/fr/blog/manifeste-politique/"],
+  ["⚖", "La charte éthique", "/fr/blog/notre-charte-ethique/"],
+];
+---
+
+<section class="container-page rf-hub">
+  <ul class="rf-mosaique">
+    {sujets.map((s: any) => {
+      const n = comptes[slug(s.id)] ?? 0;
+      return (
+        <li>
+          <a href={`${base}${slug(s.id)}/`}>
+            <b aria-hidden="true">{n}</b>
+            <h2>{s.data.name}</h2>
+            <p>{s.data.description}</p>
+            <span>{n > 1 ? `${n} articles` : n === 1 ? "1 article" : "Bientôt"} →</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  {locale === "fr" && (
+    <Fragment>
+      <h2 class="rf-suite">Aller plus loin</h2>
+      <nav class="rf-raccourcis" aria-label="Aller plus loin">
+        {raccourcis.map(([i, nom, url]) => <a href={url}><i aria-hidden="true">{i}</i>{nom}</a>)}
+      </nav>
+    </Fragment>
+  )}
+</section>

@@ -4,6 +4,7 @@ import TopicCard from "@components/Cards/TopicCard.astro";
 import Footer from "@components/Sections/Global/Footer.astro";
 import Navbar from "@components/Sections/Global/Navbar.astro";
 import PageHero from "@components/Sections/Global/PageHero.astro";
+import SujetsHub from "@components/Sections/Sujets/SujetsHub.astro";
 import { getSiteRoutes } from "@config/navData.json.ts";
 import { getLocale, localePaths, localizePath } from "@i18n";
 import { entrySlug } from "@i18n/content";
@@ -73,31 +74,7 @@ const firstWide = topics.length - tail;
       crumbs={[{ label: t.topics.crumb }]}
     />
 
-    <section class="container-page py-14 md:py-20" aria-label={t.topics.allTopics}>
-      {/* Meme regle que la bande de l'accueil : trois cartes par rangee sur une
-          grille de six colonnes, et le reste de la division elargit les
-          dernieres cartes au lieu de partir au centre. Ni trou a droite, ni
-          rangee orpheline au milieu. */}
-      <ul class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
-        {
-          topics.map((topic, i) => {
-            const slug = entrySlug(topic.id);
-            return (
-              <li class:list={["flex", i >= firstWide ? "lg:col-span-3" : "lg:col-span-2"]}>
-                <TopicCard
-                  {topic}
-                  {locale}
-                  href={`${routes.topics}${slug}/`}
-                  count={counts[slug] ?? 0}
-                  as="h2"
-                  class="w-full"
-                />
-              </li>
-            );
-          })
-        }
-      </ul>
-    </section>
+    <SujetsHub sujets={topics} comptes={counts} base={routes.topics} locale={locale} />
   </main>
 
   <Footer />

@@ -136,3 +136,35 @@ section[aria-labelledby="form-title"] textarea { border-radius: 1.5rem; }
 section[aria-labelledby="form-title"] :is(input, textarea):focus { border-color: #ff3325; }
 section[aria-labelledby="form-title"] button[type="submit"] { background: #ff3325; color: #fff; border-radius: 999px; min-height: 3.5rem; padding-inline: 2rem; }
 section[aria-labelledby="next-title"] { background: #000068; border: 0; border-radius: 2rem; --reef-foreground: #fff; --reef-muted-foreground: #dcd9fb; --reef-primary: #fff; color: #fff; }
+
+/* ---- Titres de haut de page sans grande pastille ---- */
+[data-slot="page-hero"] h1 { display: block; background: none; color: #fff; padding: 0; border-radius: 0; line-height: 1.2; max-width: 20ch; }
+[data-slot="page-hero"] h1 .accent-script { display: inline-block; background: #ff3325; color: #fff; border-radius: .35em; padding: 0 .2em; rotate: -2deg; }
+
+/* ---- Cases du calendrier ---- */
+.calendrier .grille button.case { border: 0; border-radius: 1.75rem; background: #000068; color: #fff; font: 400 3rem "Anton", Impact, sans-serif; box-shadow: 0 14px 30px rgb(0 0 104 / .22); }
+.calendrier .grille > div:nth-child(3n+2) button.case { background: #ff3325; }
+.calendrier .grille > div:nth-child(3n) button.case { background: #1701ac; }
+.calendrier .grille button.case.ouverte { background: #eeedfb; color: #000068; }
+.calendrier .grille { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+
+/* ---- Page Sujets ---- */
+.rf-hub { padding-block: 3rem 4rem; }
+.rf-mosaique { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
+.rf-mosaique li { grid-column: span 3; display: flex; }
+.rf-mosaique li:nth-child(4n+1), .rf-mosaique li:nth-child(4n+4) { grid-column: span 4; }
+.rf-mosaique li:nth-child(4n+2), .rf-mosaique li:nth-child(4n+3) { grid-column: span 2; }
+.rf-mosaique a { position: relative; overflow: hidden; width: 100%; min-height: 17rem; display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem; padding: 2rem; border-radius: 2.25rem; background: #000068; color: #fff; transition: transform .3s, box-shadow .3s; }
+.rf-mosaique li:nth-child(4n+2) a { background: #ff3325; }
+.rf-mosaique li:nth-child(4n+3) a { background: #1701ac; }
+.rf-mosaique li:nth-child(4n+4) a { background: #eeedfb; color: #000068; }
+.rf-mosaique a:hover { transform: translateY(-8px) rotate(-.6deg); box-shadow: 0 24px 46px rgb(0 0 104 / .25); }
+.rf-mosaique b { position: absolute; right: 1.25rem; top: -1rem; font: 400 9rem / 1.3 "Anton", Impact, sans-serif; opacity: .14; }
+.rf-mosaique h2, .rf-suite { font: 400 2.2rem / 1.25 "Anton", Impact, sans-serif; text-transform: uppercase; }
+.rf-mosaique span { font-weight: 700; }
+.rf-suite { margin-block: 3.5rem 1.25rem; color: var(--reef-foreground); }
+.rf-raccourcis { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.rf-raccourcis a { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.5rem .75rem .75rem; border-radius: 999px; border: 2px solid #000068; background: #fff; color: #000068; font-weight: 700; transition: background .25s, color .25s; }
+.rf-raccourcis a:hover { background: #000068; color: #fff; }
+.rf-raccourcis i { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #ff3325; color: #fff; font-style: normal; font-size: 1.4rem; }
+@media (max-width: 800px) { .rf-mosaique li:nth-child(n) { grid-column: 1 / -1; } .rf-mosaique a { min-height: 12rem; } }

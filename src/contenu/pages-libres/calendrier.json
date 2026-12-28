@@ -1,0 +1,69 @@
+{
+  "titre": "Calendrier",
+  "langue": "fr",
+  "publiee": true,
+  "description": "Ouvrez les cases et découvrez nos publications.",
+  "blocs": [
+    {
+      "discriminant": "entete",
+      "value": {
+        "accroche": "Calendrier",
+        "titre": "Une case une surprise",
+        "motAccentue": "surprise",
+        "introduction": "Touchez une case pour découvrir nos publications.",
+        "alignement": "gauche",
+        "filAriane": true
+      }
+    },
+    {
+      "discriminant": "calendrier",
+      "value": {
+        "surtitre": "À découvrir",
+        "titre": "Ouvrez les cases",
+        "introduction": "Chaque case cache une publication.",
+        "cases": [
+          {
+            "numero": "1",
+            "date": null,
+            "titre": "Le manifeste",
+            "texte": "Ce que nous défendons, ce que nous combattons et nos engagements.",
+            "image": "",
+            "lien": "/fr/blog/manifeste-politique/"
+          },
+          {
+            "numero": "2",
+            "date": null,
+            "titre": "La lettre d’Alix",
+            "texte": "La lettre de candidature au peuple de France.",
+            "image": "",
+            "lien": "/fr/blog/lettre-de-candidature/"
+          },
+          {
+            "numero": "3",
+            "date": null,
+            "titre": "La charte éthique",
+            "texte": "Les règles que signent nos adhérents et nos candidats.",
+            "image": "",
+            "lien": "/fr/blog/notre-charte-ethique/"
+          },
+          {
+            "numero": "4",
+            "date": null,
+            "titre": "Notre identité",
+            "texte": "La charte graphique du parti.",
+            "image": "",
+            "lien": "/fr/blog/charte-graphique/"
+          },
+          {
+            "numero": "5",
+            "date": null,
+            "titre": "Le communiqué",
+            "texte": "Le communiqué du 1er novembre 2026.",
+            "image": "",
+            "lien": "/fr/blog/communiqué-01-11-26/"
+          }
+        ]
+      }
+    }
+  ]
+}

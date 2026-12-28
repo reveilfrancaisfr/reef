@@ -17,6 +17,11 @@
         "nouvelOnglet": false
       },
       {
+        "texte": "Calendrier",
+        "lien": "/fr/p/calendrier/",
+        "nouvelOnglet": false
+      },
+      {
         "texte": "Contact",
         "lien": "/fr/contact/",
         "nouvelOnglet": false
