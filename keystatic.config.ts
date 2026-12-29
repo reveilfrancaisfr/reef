@@ -1,3 +1,4 @@
+import './src/keystatic/habillage';
 import { ecranEntree } from './src/keystatic/intro';
 import { campagne, casesCalendrier } from './src/keystatic/campagne';
 import { afficheAccueil } from './src/keystatic/affiche';
